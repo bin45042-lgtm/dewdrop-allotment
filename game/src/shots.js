@@ -42,6 +42,23 @@ export function buildShotScene(name, seed) {
   if (name === 'summer') return { screen: 'play', ...midDay(seed, [14, 15, 16, 17, 18, 19], 1, 'can', [3, 1]) };
   if (name === 'spring') return { screen: 'play', ...midDay(seed, [4, 5, 6, 7], 3, 'seeds', [1, 2]) };
   if (name === 'autumn') return { screen: 'play', ...midDay(seed, [29, 30], 1, 'basket', [4, 0]) };
+  if (name === 'nextday') {
+    // the cover's garden one morning later: the same beds, grown a day
+    const farm = createFarm(seed);
+    playDays(farm, bestDay(seed, [14, 15, 16, 17, 18, 19]) + 1, 24);
+    farm.summary = null;
+    let n = 0;
+    for (const _ of gardenerDay(farm, 24)) if (++n >= 2) break;
+    selectTool(farm, 'seeds');
+    return { screen: 'play', farm, mouse: { x: tileX(1) + GRID.cell * 0.7, y: tileY(2) + GRID.cell * 0.4 } };
+  }
+  if (name === 'night') {
+    // the end of a full autumn day: basket shipped, the night card over the garden
+    const farm = createFarm(seed);
+    playDays(farm, 27, 24);
+    playDays(farm, 28, 24);
+    return { screen: 'night', farm, mouse: null };
+  }
   if (name === 'fair') {
     const farm = createFarm(seed);
     playDays(farm, 99, 24);

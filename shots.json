@@ -1,6 +1,6 @@
 [
   { "name": "1-summer.jpg", "query": "?shot=summer&seed=3" },
-  { "name": "2-spring.jpg", "query": "?shot=spring&seed=3" },
-  { "name": "3-autumn.jpg", "query": "?shot=autumn&seed=1" },
+  { "name": "2-nextday.jpg", "query": "?shot=nextday&seed=3" },
+  { "name": "3-night.jpg", "query": "?shot=night&seed=3" },
   { "name": "4-fair.jpg", "query": "?shot=fair&seed=3" }
 ]

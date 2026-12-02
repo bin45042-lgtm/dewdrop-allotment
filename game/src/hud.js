@@ -166,7 +166,8 @@ export function drawInventory(ctx, farm, time, boxes) {
     ctx.roundRect(px + 34, py + 52, 26, 18, 6);
     ctx.fill();
     text(ctx, `${farm.seeds[id]}`, px + 47, py + 66, '#fff', 13, 900, 'center');
-    text(ctx, `${CROPS[id].cost}c`, px + 29, py + 86, inSeason ? COLORS.ink : COLORS.muted, 12, 800, 'center');
+    const c = CROPS[id];
+    text(ctx, `${c.cost}c · ${c.days}d${c.regrow ? '+' : ''}`, px + 29, py + 86, inSeason ? COLORS.ink : COLORS.muted, 11, 800, 'center');
     boxes.push({ kind: 'seed', id, x: px, y: py, w: 58, h: 88 });
   });
   // the basket: today's harvest, shipped tonight
